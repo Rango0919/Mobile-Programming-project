@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "578092062855",
+    "project_id": "ledger-713aa",
+    "storage_bucket": "ledger-713aa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:578092062855:android:3a833ab428b8ed42264022",
+        "android_client_info": {
+          "package_name": "com.larrymwanamwale.ledger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtP-xCUJn0fK0XeMptYQRkMw9xS9p12T4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_marginTop="8dp"
+    android:gravity="center_vertical">
+
+    <EditText
+        android:id="@+id/etName"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:hint="@string/hint_name"
+        android:background="@android:drawable/edit_text"
+        android:paddingHorizontal="12dp"
+        android:inputType="textCapWords"
+        android:textColor="@color/ledger_on_surface"
+        android:textColorHint="@color/ledger_hint"
+        android:backgroundTint="@color/ledger_field_tint" />
+
+    <EditText
+        android:id="@+id/etAmount"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="0.6"
+        android:minWidth="96dp"
+        android:layout_marginStart="8dp"
+        android:hint="@string/hint_amount"
+        android:background="@android:drawable/edit_text"
+        android:paddingHorizontal="12dp"
+        android:gravity="end|center_vertical"
+        android:textAlignment="viewEnd"
+        android:imeOptions="actionDone"
+        android:inputType="numberDecimal"
+        android:textColor="@color/ledger_on_surface"
+        android:textColorHint="@color/ledger_hint"
+        android:backgroundTint="@color/ledger_field_tint" />
+
+    <ImageButton
+        android:id="@+id/btnDelete"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="8dp"
+        android:contentDescription="@string/content_delete"
+        android:background="@android:color/transparent"
+        android:src="@android:drawable/ic_menu_delete" />
+</LinearLayout>

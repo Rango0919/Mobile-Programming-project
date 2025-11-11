@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@color/ledger_surface">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/ledger_surface"
+            android:title="@string/app_name"
+            android:titleTextColor="@color/ledger_on_surface" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title_monthly_budget"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:textColor="@color/ledger_on_surface"
+            android:paddingBottom="12dp" />
+
+        <TextView
+            android:id="@+id/tvWelcomeName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textStyle="bold"
+            android:textColor="@color/ledger_on_surface"
+            android:paddingBottom="12dp" />
+
+
+        <!-- Month navigation and save -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:paddingBottom="12dp">
+            <!-- Row: <  Month  > -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+                <ImageButton
+                    android:id="@+id/btnPrevMonth"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/desc_prev_month"
+                    android:src="@drawable/ic_arrow_left"
+                    android:background="@drawable/ripple_pill_purple"
+                    android:tint="@android:color/white"
+                    android:padding="14dp"
+                    android:minWidth="96dp"
+                    android:minHeight="48dp"
+                    android:layout_marginHorizontal="4dp" />
+                <TextView
+                    android:id="@+id/tvMonth"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textSize="22sp"
+                    android:gravity="center"
+                    android:textColor="@color/ledger_on_surface" />
+                <ImageButton
+                    android:id="@+id/btnNextMonth"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/desc_next_month"
+                    android:src="@drawable/ic_arrow_right"
+                    android:background="@drawable/ripple_pill_purple"
+                    android:tint="@android:color/white"
+                    android:padding="14dp"
+                    android:minWidth="96dp"
+                    android:minHeight="48dp"
+                    android:layout_marginHorizontal="4dp" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/btnOpenChart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_view_chart" />
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Logout" />
+        </LinearLayout>
+
+        <!-- Monthly Income -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_monthly_income"
+            android:textColor="@color/ledger_on_surface" />
+        <EditText
+            android:id="@+id/etIncome"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="K 0.00"
+            android:inputType="numberDecimal"
+            android:background="@android:drawable/edit_text"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/ledger_on_surface"
+            android:textColorHint="@color/ledger_hint"
+            android:backgroundTint="@color/ledger_field_tint" />
+
+        <!-- Bills section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="16dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/label_bills"
+                android:textStyle="bold"
+                android:textColor="@color/ledger_on_surface" />
+            <Button
+                android:id="@+id/btnAddBill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_add" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/containerBills"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="@color/ledger_card_surface"
+            android:elevation="2dp" />
+        <TextView
+            android:id="@+id/tvBillsTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textStyle="bold"
+            android:textColor="@color/ledger_on_surface" />
+
+        <!-- Lifestyle section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="16dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/label_lifestyle"
+                android:textStyle="bold"
+                android:textColor="@color/ledger_on_surface" />
+            <Button
+                android:id="@+id/btnAddLifestyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_add" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/containerLifestyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="@color/ledger_card_surface"
+            android:elevation="2dp" />
+        <TextView
+            android:id="@+id/tvLifestyleTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textStyle="bold"
+            android:textColor="@color/ledger_on_surface" />
+
+        <!-- Debt Payment -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_debt_payment"
+            android:textColor="@color/ledger_on_surface" />
+        <EditText
+            android:id="@+id/etDebt"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="K 0.00"
+            android:inputType="numberDecimal"
+            android:background="@android:drawable/edit_text"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/ledger_on_surface"
+            android:textColorHint="@color/ledger_hint"
+            android:backgroundTint="@color/ledger_field_tint" />
+
+        <TextView
+            android:id="@+id/tvDebtSummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/ledger_on_surface" />
+
+        <!-- Savings Goal -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_savings_goal"
+            android:textColor="@color/ledger_on_surface" />
+        <EditText
+            android:id="@+id/etSavings"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="K 0.00"
+            android:inputType="numberDecimal"
+            android:background="@android:drawable/edit_text"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/ledger_on_surface"
+            android:textColorHint="@color/ledger_hint"
+            android:backgroundTint="@color/ledger_field_tint" />
+
+        <TextView
+            android:id="@+id/tvSavingsSummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/ledger_on_surface" />
+
+        
+
+        <!-- Summary -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_summary"
+            android:textStyle="bold"
+            android:textColor="@color/ledger_on_surface" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="@color/ledger_card_surface"
+            android:elevation="2dp">
+            <TextView
+                android:id="@+id/tvTotalIncome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ledger_on_surface" />
+            <TextView
+                android:id="@+id/tvTotalExpenses"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ledger_on_surface" />
+            <TextView
+                android:id="@+id/tvRemaining"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                
+                android:textColor="@color/ledger_positive"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+    </ScrollView>
+
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
